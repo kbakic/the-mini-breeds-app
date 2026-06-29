@@ -33,7 +33,12 @@ class BreedsViewModel : ViewModel() {
                 _uiState.value = BreedsUiState.Success(breedNames)
             }
             catch (e: Exception) {
-                _uiState.value = BreedsUiState.Error(e.message ?: "Unknown exception")
+                val errorMessage = when(e) {
+                    is java.net.UnknownHostException -> "No network connection."
+                    is java.net.SocketTimeoutException -> "Server not responding."
+                    else -> "Something went wrong."
+                }
+                _uiState.value = BreedsUiState.Error(errorMessage)
             }
         }
     }
